@@ -1,21 +1,14 @@
 import { supabase } from "./supabase"
-import { Album } from "../models/Album"
 import { Track } from "../models/Track"
 
-export async function getAlbum(): Promise<Album[] | null> {
+
+export async function getAlbum(): Promise<Record<string, any>[] | null> {
     const { data, error } = await supabase.from("v_album").select()
     if (error) {
         console.log(`Erreur lors du fetch : ${error}`)
         return null
-    } else {
-        console.log(data)
-        const albums = data.map((d: Record<string, any>) => new Album(d))
-        console.log("Albums récupérés")
-        console.log(albums)
-        return albums
     }
-    
-
+    return data
 }
 
 

@@ -128,19 +128,15 @@ function renderAlbums(albums: Album[]){
     }
 }
 
-let data = getCache()
+let rows = getCache()
 
-console.log(data)
-
-// Check cache content
-if (!data) {
+if (!rows) {
     console.log("Fetch des albums")
-    console.log(data)
-    data = await getAlbum()
+    rows = await getAlbum()
+    if (rows)
+        setCache(rows)   // uniquement après un vrai fetch
 }
 
-// Check fetch content
-if (data) {
-    setCache(data)
-    renderAlbums(data)
+if (rows) {
+    renderAlbums(rows.map((row) => new Album(row)))
 }

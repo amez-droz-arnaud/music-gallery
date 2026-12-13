@@ -8,6 +8,7 @@ export async function getAlbum(): Promise<Record<string, any>[] | null> {
         console.log(`Erreur lors du fetch : ${error}`)
         return null
     }
+    console.log(data)
     return data
 }
 

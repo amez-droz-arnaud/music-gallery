@@ -4,6 +4,7 @@ import { createElement } from "../utils/dom"
 import { SUPABASE_URL } from "../ressource/supabase"
 import { Track } from "../models/Track"
 
+
 function renderTrack(tracks: Track[], container: HTMLElement) {
 
     const track_container = createElement("div", {attributes : [["id", "track-container"]]}) as HTMLDivElement

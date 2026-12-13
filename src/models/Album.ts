@@ -6,6 +6,7 @@ export class Album extends Music {
     album_name: string
     published_date: Date
     label: string
+    tag: string
     comment: string
     accessibility: number
     artist: string
@@ -21,10 +22,11 @@ export class Album extends Music {
         this.album_name = data.album_name
         this.published_date = data.published_date
         this.label = data.label
+        this.tag = data.agg_music_type_name
         this.comment = data.comment
         this.accessibility = data.accessibility
         this.artist = data.artist
-        this.sub_artists = data.sub_artists
+        this.sub_artists = data.agg_sub_artists
         this.track_count = data.track_count
     }
 

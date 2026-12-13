@@ -20,7 +20,7 @@ function renderAccessibilityBar(value: number) : HTMLElement {
 }
 
 
-function renderAlbum(albums: Album[]){
+function renderAlbums(albums: Album[]){
 
     let container = document.getElementById("album-container")
     if (!container) {
@@ -58,6 +58,11 @@ function renderAlbum(albums: Album[]){
         const div_description = createElement("div", {className : ["description"]})
 
         const div_info = createElement("div", {className : ["info"]})
+
+        const tag = createElement("p", {
+            className : ["tag"],
+            textContent : album.tag
+        })
 
         const artist_name = createElement("p", {
             className : ["artist-name"],
@@ -116,7 +121,7 @@ function renderAlbum(albums: Album[]){
         div_accessibility.append(accessibility, accessibilityBar)
         div_description.append(div_info, div_accessibility, comment)
         div_content.append(img, div_description)
-        div.append(title, artist_name, div_content, a)   
+        div.append(title, artist_name, tag, div_content, a)   
         container.insertAdjacentElement("beforeend", div)
 
         index += 1
@@ -137,5 +142,5 @@ if (!data) {
 // Check fetch content
 if (data) {
     setCache(data)
-    renderAlbum(data)
+    renderAlbums(data)
 }

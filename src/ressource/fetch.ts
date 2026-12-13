@@ -11,6 +11,7 @@ export async function getAlbum(): Promise<Album[] | null> {
         console.log(data)
         const albums = data.map((d: Record<string, any>) => new Album(d))
         console.log("Albums récupérés")
+        console.log(albums)
         return albums
     }
     

@@ -55,6 +55,21 @@ span.material-symbols-outlined {
         margin-top: 0;
     }
 
+    div.tag {
+        margin-bottom: 1rem;
+        
+    }
+
+    span.tag {
+        display: inline-flex;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 0.3rem;
+        margin: 0 0.3rem;
+        background-color: $background-color-lighter-1;
+    }
+
     .album-content {
         display: flex;
         flex-direction: column;

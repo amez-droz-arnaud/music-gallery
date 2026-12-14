@@ -59,10 +59,21 @@ function renderAlbums(albums: Album[]){
 
         const div_info = createElement("div", {className : ["info"]})
 
-        const tag = createElement("p", {
+        const div_tag = createElement("div", {
             className : ["tag"],
-            textContent : album.tag
         })
+
+        if (album.tag) { // pas besoin quand tous les albums seront annotés correctement
+            const tags = album.tag.split(",")
+            tags.forEach(function(tag) {
+                const span = createElement("span", {
+                    className : ["tag"],
+                    textContent : "#" + tag
+                })
+                div_tag.append(span)
+            })
+        }
+        
 
         const artist_name = createElement("p", {
             className : ["artist-name"],
@@ -121,7 +132,7 @@ function renderAlbums(albums: Album[]){
         div_accessibility.append(accessibility, accessibilityBar)
         div_description.append(div_info, div_accessibility, comment)
         div_content.append(img, div_description)
-        div.append(title, artist_name, tag, div_content, a)   
+        div.append(title, artist_name, div_tag, div_content, a)   
         container.insertAdjacentElement("beforeend", div)
 
         index += 1
